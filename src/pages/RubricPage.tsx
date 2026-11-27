@@ -1,5 +1,6 @@
 import React from 'react';
 import { Scale, Award, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import { RulesArchiveDiff } from '../components/RulesArchiveDiff';
 
 export const RubricPage: React.FC = () => {
   const rubrics = [
@@ -191,6 +192,9 @@ export const RubricPage: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* 5. Collapsible Per-Year Official Rules & Diff Archive */}
+      <RulesArchiveDiff />
     </div>
   );
 };
