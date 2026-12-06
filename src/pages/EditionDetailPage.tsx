@@ -17,7 +17,8 @@ import {
   Film,
   FileDown,
   CheckCircle2,
-  FolderDown
+  FolderDown,
+  Calendar
 } from 'lucide-react';
 
 export const EditionDetailPage: React.FC = () => {
@@ -143,6 +144,65 @@ export const EditionDetailPage: React.FC = () => {
               </div>
             ))}
           </div>
+        </div>
+      )}
+
+      {/* Edition Timeline Card */}
+      {edition.timeline && edition.timeline.length > 0 && (
+        <div className="rounded-3xl border border-slate-200 bg-white/95 backdrop-blur-sm p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="flex items-center justify-between flex-wrap gap-2 border-b border-slate-100 pb-3">
+            <div className="flex items-center gap-2">
+              <Calendar className="w-5 h-5 text-blue-600" />
+              <h3 className="font-serif text-xl font-bold text-slate-900">
+                {edition.year} 届申报与评选时间线
+              </h3>
+            </div>
+            <span className="text-xs font-mono text-slate-400">
+              按时间顺序
+            </span>
+          </div>
+
+          <ol className="relative border-l-2 border-blue-100 ml-3 space-y-6">
+            {edition.timeline.map((step, idx) => (
+              <li key={idx} className="pl-7 relative">
+                <span
+                  className={`absolute -left-[13px] top-0.5 w-6 h-6 rounded-full flex items-center justify-center text-xs font-mono font-bold border-2 border-white shadow-xs ${
+                    step.highlight
+                      ? 'bg-amber-500 text-white'
+                      : 'bg-blue-600 text-white'
+                  }`}
+                >
+                  {idx + 1}
+                </span>
+
+                <div
+                  className={`rounded-2xl border p-4 sm:p-5 space-y-1.5 transition-colors ${
+                    step.highlight
+                      ? 'border-amber-200 bg-amber-50/50'
+                      : 'border-slate-200/80 bg-slate-50/50'
+                  }`}
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h4 className="font-serif font-bold text-base text-slate-900">
+                      {step.stage}
+                    </h4>
+                    <span
+                      className={`text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full border ${
+                        step.highlight
+                          ? 'bg-amber-100 text-amber-800 border-amber-200'
+                          : 'bg-blue-50 text-blue-700 border-blue-200'
+                      }`}
+                    >
+                      {step.date}
+                    </span>
+                  </div>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-sans">
+                    {step.description}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       )}
 

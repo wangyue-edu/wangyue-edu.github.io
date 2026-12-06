@@ -117,6 +117,13 @@ export interface ScoreMatrix {
   rows?: ScoreMatrixRow[];
 }
 
+export interface TimelineItem {
+  stage: string;
+  date: string;
+  description: string;
+  highlight?: boolean;
+}
+
 export interface Edition {
   year: string;
   editionNumber: number;
@@ -125,6 +132,7 @@ export interface Edition {
   intro: string;
   documents?: (string | { title: string; path?: string; url?: string })[];
   downloads?: DownloadItem[];
+  timeline?: TimelineItem[];
   video?: VideoInfo;
   gallery?: GalleryItem[];
   reviewSummary?: string;
